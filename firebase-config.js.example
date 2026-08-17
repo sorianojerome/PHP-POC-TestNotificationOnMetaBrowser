@@ -1,0 +1,43 @@
+/**
+ * Firebase Configuration for Web Push Notifications (Example Template)
+ * 
+ * Instructions:
+ * 1. Copy this file and name it `firebase-config.js`.
+ * 2. Replace the placeholder values below with your Firebase Project configuration.
+ *    (Firebase Console -> Project Settings -> General -> Your Apps -> Web).
+ * 3. Add your Web Push Certificate key pair (VAPID key) below.
+ *    (Firebase Console -> Project Settings -> Cloud Messaging -> Web configuration -> Web Push certificates).
+ */
+
+const DEFAULT_FIREBASE_CONFIG = {
+  apiKey: "YOUR_FIREBASE_API_KEY",
+  authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
+  projectId: "YOUR_PROJECT_ID",
+  storageBucket: "YOUR_PROJECT_ID.appspot.com",
+  messagingSenderId: "YOUR_MESSAGING_SENDER_ID",
+  appId: "YOUR_APP_ID"
+};
+
+// Paste your Web Push certificate key pair (VAPID key) here:
+const DEFAULT_VAPID_KEY = "YOUR_PUBLIC_VAPID_KEY_HERE";
+
+// Load from LocalStorage if user customized them via the UI
+function getFirebaseConfig() {
+  const saved = localStorage.getItem("fcm_custom_config");
+  if (saved) {
+    try {
+      return JSON.parse(saved);
+    } catch (e) {
+      console.warn("Failed to parse stored firebase config, falling back to default", e);
+    }
+  }
+  return (typeof DEFAULT_FIREBASE_CONFIG !== 'undefined') ? DEFAULT_FIREBASE_CONFIG : {};
+}
+
+function getVapidKey() {
+  const saved = localStorage.getItem("fcm_custom_vapid_key");
+  if (saved && saved.trim()) {
+    return saved.trim();
+  }
+  return (typeof DEFAULT_VAPID_KEY !== 'undefined') ? DEFAULT_VAPID_KEY : "";
+}

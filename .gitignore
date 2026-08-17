@@ -1,0 +1,20 @@
+# Secrets and sensitive files
+service-account.json
+firebase-config.js
+*.key
+*.pem
+
+# Logs & Temporary files
+*.log
+scratch/
+.system_generated/
+
+# Binaries
+*.exe
+ngrok.exe
+
+# OS / Editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
